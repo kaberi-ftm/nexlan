@@ -1,0 +1,10 @@
+[package]
+name = "nexlan-engine"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+boringtun = "=0.6.0"
+wintun = "=0.5.1"
+ctrlc = "3"
+base64 = "0.22"
+getrandom = "0.2"

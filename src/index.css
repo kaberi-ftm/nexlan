@@ -1,0 +1,3 @@
+@import "tailwindcss";
+@theme { --color-bg:#101218; --color-panel:#191E29; --color-accent:#7C5CFC; --color-ok:#22D3A6; --color-ink:#F5F6FA; --color-muted:#9299AA; }
+body { background:var(--color-bg); color:var(--color-ink); font-family:"Segoe UI Variable","Segoe UI",sans-serif; }

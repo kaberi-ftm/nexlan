@@ -1,0 +1,7 @@
+[package]
+name = "nexlan-adapter"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+wintun = "0.5"
+ctrlc = "3"

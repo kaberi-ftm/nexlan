@@ -1,0 +1,4 @@
+{"productName":"Nexlan","version":"0.1.0","identifier":"com.nexlan.desktop",
+"build":{"beforeDevCommand":"npm run dev","devUrl":"http://localhost:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
+"app":{"windows":[{"title":"Nexlan","width":1100,"height":720,"minWidth":800,"minHeight":560}],"security":{"csp":"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"}},
+"bundle":{"active":true,"targets":"nsis","icon":["icons/icon.ico"]}}
