@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { LayoutDashboard, Network, Gamepad2, Users, Activity, Settings, Info } from "lucide-react";
+import { Network as NetworkPanel } from "./Network";
+import { Players as PlayersPanel } from "./Players";
+import { Gaming as GamingPanel } from "./Gaming";
 import "./index.css";
 
 type Status = { service: boolean; virtualIp: string | null };
@@ -16,7 +19,6 @@ function App() {
     .then(s => { setStatus(s); setError(""); })
     .catch(e => { setStatus(null); setError(String(e)); });
   useEffect(() => { refresh(); }, []);
-  const off = "rounded-lg px-4 py-2 bg-accent disabled:opacity-40";
   return (
     <div className="flex h-screen">
       <nav className="w-60 bg-panel p-3 space-y-1">
@@ -37,14 +39,9 @@ function App() {
             <p className="text-muted">{status?.virtualIp ? "Adapter is up. It carries no traffic yet." : "Adapter is off. Start nexlan-adapter as Administrator, then press Refresh."}</p>
             {error && <p role="alert">Could not read status: {error}</p>}
           </section>
-          <div className="flex gap-3">
-            <button className={off} disabled>Create network</button>
-            <button className={off} disabled>Join network</button>
-            <button className={off} disabled>Disconnect</button>
-            <button className="rounded-lg px-4 py-2 border border-muted" onClick={refresh}>Refresh</button>
-          </div>
-          <p className="text-muted">No network yet. Creating and joining are built in Milestone 4.</p>
-        </>) : <p className="text-muted">This page is not built yet.</p>}
+          <button className="rounded-lg px-4 py-2 border border-muted" onClick={refresh}>Refresh</button>
+          <NetworkPanel />
+        </>) : page === "Gaming" ? <GamingPanel /> : page === "Players" ? <PlayersPanel /> : <p className="text-muted">This page is not built yet.</p>}
       </main>
     </div>
   );
